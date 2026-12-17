@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101318">
+  <title>JS Quick Reference — 160 вопросов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">JS</span><div><b>Quick Reference</b><small>160 вопросов • 25 слов для поиска</small></div></div>
+    <button class="icon-btn" id="themeBtn" aria-label="Сменить тему">◐</button>
+  </header>
+
+  <main>
+    <section class="search-area">
+      <div class="eyebrow">БЫСТРЫЙ ПОИСК</div>
+      <label class="searchbox">
+        <span>⌕</span>
+        <input id="search" type="search" placeholder="Введи часть вопроса или ключевое слово…" autocomplete="off">
+        <button id="clearSearch" aria-label="Очистить">×</button>
+      </label>
+      <div class="search-meta"><span id="resultCount">160 вопросов</span><span>Ответы из исходного файла</span></div>
+    </section>
+
+    <section class="keyword-section" aria-label="Поиск по ключевым словам">
+      <div class="keyword-head"><div><div class="eyebrow">ПОИСК ПО СЛОВАМ</div><p>Каждый вопрос закреплён только за одной кнопкой: сначала технические слова, затем общие</p></div><button id="clearKeyword" class="keyword-clear hidden">Сбросить</button></div>
+      <div id="keywordGrid" class="keyword-grid"></div>
+    </section>
+
+    <section class="quick-row" aria-label="Быстрые действия">
+      <button class="quick-btn active" data-filter="all"><strong>Все</strong><small id="allCount">160</small></button>
+      <button class="quick-btn" data-filter="favorites"><strong>Избранное</strong><small id="favCount">0</small></button>
+      <button class="quick-btn" data-filter="recent"><strong>Недавние</strong><small id="recentCount">0</small></button>
+    </section>
+
+    <section class="jump-row">
+      <span>Перейти к №</span>
+      <input id="jumpInput" type="number" inputmode="numeric" min="1" max="160" placeholder="1–160">
+      <button id="jumpBtn">Открыть</button>
+    </section>
+
+    <div class="section-head">
+      <div><div class="eyebrow">БАЗА ВОПРОСОВ</div><h1 id="listTitle">Все вопросы</h1></div>
+      <button id="topicToggle" class="text-btn">Темы ▾</button>
+    </div>
+    <div id="topics" class="topics hidden"></div>
+    <section id="questionList" class="question-list"></section>
+    <div id="empty" class="empty hidden">Ничего не найдено. Попробуй другое слово.</div>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item selected" data-filter="all"><span>⌕</span><small>Поиск</small></button>
+    <button class="nav-item" data-filter="favorites"><span>☆</span><small>Избранное</small></button>
+    <button class="nav-item" id="topBtn"><span>↑</span><small>Наверх</small></button>
+  </nav>
+
+  <div id="detail" class="detail hidden" role="dialog" aria-modal="true">
+    <div class="detail-backdrop" id="closeDetail"></div>
+    <article class="detail-sheet">
+      <div class="sheet-handle"></div>
+      <div class="detail-top"><span id="detailNumber" class="number-pill">Вопрос 1</span><button id="detailFav" class="favorite-btn">☆</button></div>
+      <div id="detailTopic" class="detail-topic"></div>
+      <h2 id="detailQuestion"></h2>
+      <div class="answer-label">ПРАВИЛЬНЫЙ ОТВЕТ</div>
+      <div id="detailAnswer" class="answer-card"></div>
+      <div class="detail-actions">
+        <button id="prevBtn" class="secondary-btn">← Пред.</button>
+        <button id="nextBtn" class="primary-btn">Следующий →</button>
+      </div>
+      <button id="closeDetailBtn" class="close-wide">Закрыть</button>
+    </article>
+  </div>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
